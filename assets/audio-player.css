@@ -129,6 +129,14 @@ html[data-theme="light"] .cz-audio-player {
   border-color: var(--cz-player-btn-border-color);
 }
 
+.cz-audio-player .cz-audio-player__toggle,
+.cz-audio-player .cz-audio-player__stop,
+.cz-audio-player .cz-audio-player__download {
+  width: 42px;
+  height: 36px;
+  padding: 0;
+}
+
 .cz-audio-player .cz-audio-player__download {
   margin-left: auto;
 }
