@@ -24,13 +24,23 @@ function cz_audio_player_register_assets(): void
     $asset_url  = plugin_dir_url(__FILE__) . 'assets/';
     $asset_path = plugin_dir_path(__FILE__) . 'assets/';
 
-    $style_path = $asset_path . 'audio-player.css';
-    $script_path = $asset_path . 'audio-player.js';
+    $style_path = $asset_path . 'audio-player.min.css';
+    $style_url = $asset_url . 'audio-player.min.css';
+    if (! file_exists($style_path)) {
+        $style_path = $asset_path . 'audio-player.css';
+        $style_url = $asset_url . 'audio-player.css';
+    }
+    $script_path = $asset_path . 'audio-player.min.js';
+    $script_url = $asset_url . 'audio-player.min.js';
+    if (! file_exists($script_path)) {
+        $script_path = $asset_path . 'audio-player.js';
+        $script_url = $asset_url . 'audio-player.js';
+    }
 
     if (file_exists($style_path)) {
         wp_register_style(
             'cz-audio-player',
-            $asset_url . 'audio-player.css',
+            $style_url,
             [],
             filemtime($style_path)
         );
@@ -39,7 +49,7 @@ function cz_audio_player_register_assets(): void
     if (file_exists($script_path)) {
         wp_register_script(
             'cz-audio-player',
-            $asset_url . 'audio-player.js',
+            $script_url,
             [],
             filemtime($script_path),
             true
