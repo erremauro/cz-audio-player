@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CZ Audio Player
  * Description: Espone uno shortcode [player] con player custom per stream audio da attachment ID.
- * Version: 0.1.0
+ * Version: 0.0.4
  * Author: Roberto Mauro
  * License: ISC
  * Text Domain: cz-audio-player
